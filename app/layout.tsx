@@ -1,34 +1,18 @@
-import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import type { Metadata, Viewport } from "next";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
+export const metadata: Metadata = { metadataBase: new URL("https://www.westerncraftandconstruction.ca") };
+export const viewport: Viewport = { width: "device-width", initialScale: 1 };
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
+const business = {"@context": "https://schema.org", "@type": "HomeAndConstructionBusiness", "name": "Western Craft & Construction", "url": "https://www.westerncraftandconstruction.ca", "telephone": "+1-587-321-0630", "email": "westerncraftandconstruction@gmail.com", "areaServed": ["Lethbridge", "Taber", "Coaldale", "Southern Alberta"], "description": "Owner-operated renovation and carpentry contractor in Southern Alberta."};
 
-export const metadata = {
-  title: "Kitchen Renovations, Basement Development & Custom Carpentry | Western Craft & Construction",
-  description:
-    "Western Craft & Construction provides kitchen renovations, basement development, IKEA cabinet installation, custom carpentry and home renovations in Lethbridge, Coaldale, Taber and Southern Alberta.",
-};
-
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html
-      lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
-    >
-      <body className="min-h-full flex flex-col">{children}</body>
+    <html lang="en">
+      <body className="bg-[#F5F3EF] text-[#17191B]">
+        {children}
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(business) }} />
+      </body>
     </html>
   );
 }
